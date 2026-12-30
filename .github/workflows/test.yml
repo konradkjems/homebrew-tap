@@ -1,0 +1,12 @@
+name: test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - run: brew install konradkjems/tap/bonesmith
+      - run: brew test konradkjems/tap/bonesmith
+      - run: mkdir game && cd game && bonesmith && ls .claude/skills && test -f .claude/skills/studio/SKILL.md
