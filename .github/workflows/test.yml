@@ -3,10 +3,15 @@ on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  mac:
-    runs-on: macos-latest
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
+      - run: test -d /home/linuxbrew/.linuxbrew/bin && echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH" || true
       - run: brew install konradkjems/tap/bonesmith
       - run: brew test konradkjems/tap/bonesmith
       - run: mkdir game && cd game && bonesmith && ls .claude/skills && test -f .claude/skills/studio/SKILL.md
